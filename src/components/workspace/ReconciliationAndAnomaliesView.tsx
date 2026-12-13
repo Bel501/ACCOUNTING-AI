@@ -10,7 +10,7 @@ import {
 import {
   runAnomalyDetectionWithAI,
   runReconciliationWithAI,
-} from '../../lib/aiClient';
+} from '../../lib/Client';
 import { formatTND, roundMillimes } from '../../utils/accounting';
 import {
   sanitizeAnomalySeverity,

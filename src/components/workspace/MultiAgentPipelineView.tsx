@@ -21,7 +21,7 @@ import {
   runAnomalyDetectionWithAI,
   runPipelineSynthesisWithAI,
   runReconciliationWithAI,
-} from '../../lib/aiClient';
+} from '../../lib/Client';
 import { roundMillimes } from '../../utils/accounting';
 import {
   buildPipelineBriefingQuestion,

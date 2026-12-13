@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { safeParseJsonResponse } from './aiClient.ts';
+import { safeParseJsonResponse } from './Client.ts';
 
 test('safeParseJsonResponse detects HTML <!doctype responses without throwing SyntaxError', async () => {
   const htmlRes = new Response('<!doctype html><html><body>SPA</body></html>', {

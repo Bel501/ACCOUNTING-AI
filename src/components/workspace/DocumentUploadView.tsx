@@ -10,7 +10,7 @@ import {
   Sparkles,
   XCircle,
 } from 'lucide-react';
-import { processInvoiceWithAI } from '../../lib/aiClient';
+import { processInvoiceWithAI } from '../../lib/Client';
 import {
   archiveOriginalDocument,
   downloadArchivedOriginal,

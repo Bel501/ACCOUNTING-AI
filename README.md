@@ -41,5 +41,5 @@ Plateforme SaaS d'automatisation comptable par agents IA conçue pour les cabine
 
 ```bash
 npm run lint
-npx tsx --test src/server/aiAgents.test.ts src/lib/aiClient.test.ts src/utils/*.test.ts src/lib/i18n.test.ts firestore.rules.test.ts
+npx tsx --test src/server/aiAgents.test.ts src/lib/Client.test.ts src/utils/*.test.ts src/lib/i18n.test.ts firestore.rules.test.ts
 ```

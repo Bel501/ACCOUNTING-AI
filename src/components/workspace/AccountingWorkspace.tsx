@@ -40,7 +40,7 @@ import {
   generateFinancialNarrative,
   runAnomalyDetectionWithAI,
   runReconciliationWithAI,
-} from '../../lib/aiClient';
+} from '../../lib/Client';
 import {
   exportInvoicesToExcel,
   exportMonthlyTaxSummaryToExcel,

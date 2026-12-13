@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { BookOpen, Loader2, Send } from 'lucide-react';
-import { askRagAssistant } from '../../lib/aiClient';
+import { askRagAssistant } from '../../lib/Client';
 import type {
   AccountingDocument,
   Anomaly,
