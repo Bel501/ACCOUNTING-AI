@@ -26,7 +26,7 @@ Plateforme SaaS d'automatisation comptable par agents IA conçue pour les cabine
    ```bash
    npm install
    ```
-2. Copier `.env.example` vers `.env` et renseigner vos variables (`GEMINI_API_KEY`, `APP_URL`, etc.).
+2. Copier `.env.example` vers `.env` et renseigner vos clés privées (`GEMINI_API_KEY`, `APP_URL`, `VITE_FIREBASE_*`, ainsi que `KONNECT_*` si activé). Optionnellement, vous pouvez aussi copier `firebase.config.example.json` vers `firebase.config.json`. Les fichiers `.env*` et `firebase.config.json` sont ignorés par Git pour rester privés sur GitHub.
 3. Lancer le serveur de développement :
    ```bash
    npm run dev
