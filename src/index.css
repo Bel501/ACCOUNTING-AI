@@ -1,0 +1,261 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root,
+  html.dark {
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --bg-page: #060b1a;
+    --text-primary: #eef2ff;
+  }
+
+  html.light {
+    --bg-page: #f4f7fc;
+    --text-primary: #0f172a;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-surface {
+  background: rgba(13, 21, 44, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  backdrop-filter: blur(16px);
+}
+
+.glass-surface-subtle {
+  background: rgba(15, 23, 48, 0.52);
+  border: 1px solid rgba(148, 163, 184, 0.11);
+}
+
+/* Light Mode Theme Tokens & Surface Adaptation */
+html.light .glass-surface {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 10px 30px -14px rgba(15, 23, 42, 0.1);
+}
+
+html.light .glass-surface-subtle {
+  background: rgba(248, 250, 252, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+}
+
+html.light .bg-\[\#060B1A\] {
+  background-color: #f4f7fc !important;
+}
+
+html.light .bg-\[\#060B1A\]\/90 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html.light .bg-\[\#070D20\] {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-slate-950 {
+  background-color: #f8fafc !important;
+}
+
+html.light .bg-slate-950\/60,
+html.light .bg-slate-950\/50,
+html.light .bg-slate-950\/40 {
+  background-color: rgba(248, 250, 252, 0.92) !important;
+}
+
+html.light .bg-slate-950\/75 {
+  background-color: rgba(15, 23, 42, 0.45) !important;
+}
+
+html.light .bg-slate-900,
+html.light .bg-slate-900\/90,
+html.light .bg-slate-900\/80,
+html.light .bg-slate-900\/70,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/40 {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-slate-800 {
+  background-color: #e2e8f0 !important;
+}
+
+html.light .hover\:bg-slate-900:hover,
+html.light .hover\:bg-slate-900\/70:hover,
+html.light .hover\:bg-slate-900\/40:hover,
+html.light .hover\:bg-slate-800:hover {
+  background-color: #eef2f7 !important;
+}
+
+html.light .bg-blue-600\/20 {
+  background-color: rgba(37, 99, 235, 0.1) !important;
+}
+
+html.light .bg-emerald-600\/20 {
+  background-color: rgba(5, 150, 105, 0.12) !important;
+}
+
+html.light .bg-rose-600\/20 {
+  background-color: rgba(225, 29, 72, 0.12) !important;
+}
+
+html.light .border-slate-800,
+html.light .border-slate-800\/80,
+html.light .border-slate-800\/70,
+html.light .border-slate-700,
+html.light .border-slate-700\/70,
+html.light .border-slate-700\/50,
+html.light .border-slate-700\/40 {
+  border-color: rgba(148, 163, 184, 0.38) !important;
+}
+
+html.light .divide-slate-800 > :not(:last-child),
+html.light .divide-slate-800\/70 > :not(:last-child) {
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+html.light .text-white:not(.bg-blue-600):not(.bg-emerald-600):not(.bg-rose-600):not(.bg-violet-600):not(.bg-gradient-to-r) {
+  color: #0f172a !important;
+}
+
+html.light .bg-blue-600\/20.text-white {
+  color: #1d4ed8 !important;
+}
+
+html.light .hover\:text-white:hover:not(.bg-blue-600):not(.bg-emerald-600):not(.bg-rose-600):not(.bg-violet-600):not(.bg-gradient-to-r) {
+  color: #0f172a !important;
+}
+
+html.light .text-slate-100 {
+  color: #0f172a !important;
+}
+
+html.light .text-slate-200 {
+  color: #1e293b !important;
+}
+
+html.light .text-slate-300 {
+  color: #334155 !important;
+}
+
+html.light .text-slate-400 {
+  color: #475569 !important;
+}
+
+html.light .text-slate-500 {
+  color: #64748b !important;
+}
+
+html.light .hover\:text-slate-200:hover {
+  color: #0f172a !important;
+}
+
+html.light .text-sky-300,
+html.light .text-sky-400 {
+  color: #0369a1 !important;
+}
+
+html.light .text-emerald-200,
+html.light .text-emerald-300,
+html.light .text-emerald-400 {
+  color: #047857 !important;
+}
+
+html.light .text-amber-300,
+html.light .text-amber-400 {
+  color: #b45309 !important;
+}
+
+html.light .text-rose-200,
+html.light .text-rose-300,
+html.light .text-rose-400 {
+  color: #be123c !important;
+}
+
+html.light .text-violet-300 {
+  color: #6d28d9 !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #64748b;
+}
+
+/* Keep the 3D neural observatory card dark for luminous contrast in light mode */
+html.light .neural-dark-preserve {
+  background-color: #070d1f !important;
+  border-color: rgba(15, 23, 42, 0.22) !important;
+  box-shadow: 0 20px 44px -20px rgba(15, 23, 42, 0.35);
+}
+
+html.light .neural-dark-preserve .text-slate-200 {
+  color: #e2e8f0 !important;
+}
+
+html.light .neural-dark-preserve .text-slate-300 {
+  color: #cbd5e1 !important;
+}
+
+html.light .neural-dark-preserve .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+html.light .neural-dark-preserve .text-sky-300 {
+  color: #7dd3fc !important;
+}
+
+/* n8n-style Dotted Workflow Canvas & Animated Connectors */
+.n8n-canvas-grid {
+  background-color: rgba(6, 11, 26, 0.85);
+  background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+html.light .n8n-canvas-grid {
+  background-color: #f8fafc;
+  background-image: radial-gradient(rgba(100, 116, 139, 0.28) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes n8n-flow-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.n8n-edge-active {
+  stroke-dasharray: 7 5;
+  animation: n8n-flow-dash 0.7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

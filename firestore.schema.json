@@ -1,0 +1,322 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and active organization pointer",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 255 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "preferredLanguage": { "type": "string", "enum": ["fr", "ar", "en"] },
+        "activeOrgId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "Organization": {
+      "title": "Organization",
+      "description": "Tunisian accounting firm or SME tenant organization",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "taxId": { "type": "string", "maxLength": 50 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "defaultCurrency": { "type": "string", "enum": ["TND"] },
+        "plan": { "type": "string", "enum": ["starter", "professional", "business"] },
+        "billingCycle": { "type": "string", "enum": ["monthly", "yearly"] },
+        "subscriptionStatus": { "type": "string", "enum": ["trial", "active", "pending_verification"] },
+        "subscriptionPaymentMethod": { "type": "string", "enum": ["carte_bancaire", "virement", "cheque", "flouci"] },
+        "monthlyDocLimit": { "type": "integer" },
+        "docsUsed": { "type": "integer" },
+        "maxUsers": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "slug", "city", "defaultCurrency", "plan", "billingCycle", "monthlyDocLimit", "docsUsed", "maxUsers", "createdAt", "updatedAt"]
+    },
+    "OrgMember": {
+      "title": "OrgMember",
+      "description": "Organization membership and RBAC role",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 255 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "role": { "type": "string", "enum": ["cabinet_admin", "accountant", "collaborator", "read_only"] },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "role", "isActive", "createdAt"]
+    },
+    "Party": {
+      "title": "Party",
+      "description": "Supplier or Client entity belonging to an organization",
+      "type": "object",
+      "properties": {
+        "organizationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "taxId": { "type": "string", "maxLength": 60 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "city": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["organizationId", "name", "createdAt"]
+    },
+    "AccountingDocument": {
+      "title": "AccountingDocument",
+      "description": "Uploaded document record with OCR status and AI extraction summary",
+      "type": "object",
+      "properties": {
+        "organizationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uploadedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "filename": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "contentType": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "fileSizeBytes": { "type": "integer" },
+        "fileSha256": { "type": "string", "minLength": 8, "maxLength": 64 },
+        "documentCategory": { "type": "string", "enum": ["invoice", "purchase_order", "delivery_note", "bank_statement", "tax_record"] },
+        "status": { "type": "string", "enum": ["uploaded", "ocr_processing", "ai_extracted", "validated", "rejected", "failed"] },
+        "ocrText": { "type": "string", "maxLength": 40000 },
+        "aiConfidenceScore": { "type": "number" },
+        "retentionUntil": { "type": "string", "maxLength": 32 },
+        "archiveStoragePath": { "type": "string", "maxLength": 500 },
+        "archiveDownloadUrl": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["organizationId", "uploadedBy", "filename", "contentType", "fileSizeBytes", "fileSha256", "documentCategory", "status", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Invoice record with Tunisian millimes accuracy and human validation status",
+      "type": "object",
+      "properties": {
+        "organizationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "documentId": { "type": "string", "maxLength": 128 },
+        "invoiceType": { "type": "string", "enum": ["purchase", "sale"] },
+        "invoiceNumber": { "type": "string", "maxLength": 120 },
+        "supplierName": { "type": "string", "maxLength": 200 },
+        "supplierTaxId": { "type": "string", "maxLength": 60 },
+        "customerName": { "type": "string", "maxLength": 200 },
+        "customerTaxId": { "type": "string", "maxLength": 60 },
+        "invoiceDate": { "type": "string", "maxLength": 20 },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "currency": { "type": "string", "maxLength": 10 },
+        "subtotalHt": { "type": "number" },
+        "vatRate": { "type": "number" },
+        "vatAmount": { "type": "number" },
+        "timbreFiscal": { "type": "number" },
+        "totalTtc": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "partial", "paid"] },
+        "paymentMethod": { "type": "string", "enum": ["virement", "cheque", "especes", "traite", "carte", "non_specifie"] },
+        "validationStatus": { "type": "string", "enum": ["pending_validation", "validated", "rejected"] },
+        "aiConfidence": { "type": "number" },
+        "missingFields": { "type": "array" },
+        "isPossibleDuplicate": { "type": "boolean" },
+        "duplicateReason": { "type": "string", "maxLength": 500 },
+        "rejectionReason": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["organizationId", "invoiceType", "currency", "subtotalHt", "vatRate", "vatAmount", "timbreFiscal", "totalTtc", "paymentStatus", "validationStatus", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Bank or cash transaction in TND",
+      "type": "object",
+      "properties": {
+        "organizationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reference": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "direction": { "type": "string", "enum": ["debit", "credit"] },
+        "transactionDate": { "type": "string", "maxLength": 20 },
+        "bankAccount": { "type": "string", "maxLength": 100 },
+        "paymentMethod": { "type": "string", "enum": ["virement", "cheque", "especes", "traite", "carte", "non_specifie"] },
+        "isReconciled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["organizationId", "reference", "description", "amount", "currency", "direction", "transactionDate", "isReconciled", "createdAt"]
+    },
+    "ReconciliationResult": {
+      "title": "ReconciliationResult",
+      "description": "AI-assisted document and payment matching result",
+      "type": "object",
+      "properties": {
+        "organizationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sourceDocLabel": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "matchingDocLabel": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "expectedAmount": { "type": "number" },
+        "actualAmount": { "type": "number" },
+        "differenceAmount": { "type": "number" },
+        "confidenceScore": { "type": "number" },
+        "explanation": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["matched", "partially_matched", "unmatched", "requires_review"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["organizationId", "sourceDocLabel", "matchingDocLabel", "expectedAmount", "actualAmount", "differenceAmount", "confidenceScore", "explanation", "status", "createdAt", "updatedAt"]
+    },
+    "Anomaly": {
+      "title": "Anomaly",
+      "description": "Detected financial inconsistency requiring human review",
+      "type": "object",
+      "properties": {
+        "organizationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "anomalyType": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+        "explanation": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "referenceLabel": { "type": "string", "maxLength": 200 },
+        "isResolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["organizationId", "anomalyType", "severity", "explanation", "isResolved", "createdAt", "updatedAt"]
+    },
+    "AgentTask": {
+      "title": "AgentTask",
+      "description": "Execution log of modular AI agents",
+      "type": "object",
+      "properties": {
+        "organizationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "agentName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "status": { "type": "string", "enum": ["completed", "failed", "pending"] },
+        "summary": { "type": "string", "maxLength": 600 },
+        "executionMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["organizationId", "agentName", "status", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Generated financial report based on validated data",
+      "type": "object",
+      "properties": {
+        "organizationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "reportType": { "type": "string", "enum": ["monthly_vat", "pnl", "cashflow"] },
+        "periodLabel": { "type": "string", "maxLength": 80 },
+        "totalRevenueTnd": { "type": "number" },
+        "totalExpensesTnd": { "type": "number" },
+        "netVatTnd": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["organizationId", "title", "reportType", "periodLabel", "totalRevenueTnd", "totalExpensesTnd", "netVatTnd", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable organization audit trail",
+      "type": "object",
+      "properties": {
+        "organizationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userEmail": { "type": "string", "maxLength": 255 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "resourceType": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "resourceId": { "type": "string", "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["organizationId", "userId", "action", "resourceType", "createdAt"]
+    },
+    "DemoRequest": {
+      "title": "DemoRequest",
+      "description": "Public landing page demo request submission",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 255 },
+        "organizationName": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "notes": { "type": "string", "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "organizationName", "createdAt"]
+    },
+    "SubscriptionPayment": {
+      "title": "SubscriptionPayment",
+      "description": "Organization SaaS subscription payment record in TND (never stores raw card PAN or CVV)",
+      "type": "object",
+      "properties": {
+        "organizationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "plan": { "type": "string", "enum": ["starter", "professional", "business"] },
+        "billingCycle": { "type": "string", "enum": ["monthly", "yearly"] },
+        "paymentMethod": { "type": "string", "enum": ["carte_bancaire", "virement", "cheque", "flouci"] },
+        "amountTnd": { "type": "number" },
+        "currency": { "type": "string", "enum": ["TND"] },
+        "status": { "type": "string", "enum": ["paid", "pending_verification"] },
+        "reference": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "maskedAccount": { "type": "string", "maxLength": 100 },
+        "paidBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["organizationId", "plan", "billingCycle", "paymentMethod", "amountTnd", "currency", "status", "reference", "paidBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document strictly owned by userId"
+    },
+    "/organizations/{orgId}": {
+      "schema": { "$ref": "#/entities/Organization" },
+      "description": "Multi-tenant accounting firm or SME workspace"
+    },
+    "/organizations/{orgId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/OrgMember" },
+      "description": "Organization RBAC membership"
+    },
+    "/organizations/{orgId}/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/Party" },
+      "description": "Organization-isolated clients"
+    },
+    "/organizations/{orgId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Party" },
+      "description": "Organization-isolated suppliers"
+    },
+    "/organizations/{orgId}/documents/{documentId}": {
+      "schema": { "$ref": "#/entities/AccountingDocument" },
+      "description": "Organization-isolated uploaded accounting documents"
+    },
+    "/organizations/{orgId}/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Organization-isolated invoices awaiting or past human validation"
+    },
+    "/organizations/{orgId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Organization-isolated bank and cash transactions"
+    },
+    "/organizations/{orgId}/reconciliations/{reconId}": {
+      "schema": { "$ref": "#/entities/ReconciliationResult" },
+      "description": "Organization-isolated reconciliation matches"
+    },
+    "/organizations/{orgId}/anomalies/{anomalyId}": {
+      "schema": { "$ref": "#/entities/Anomaly" },
+      "description": "Organization-isolated anomaly alerts"
+    },
+    "/organizations/{orgId}/agentTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/AgentTask" },
+      "description": "Organization-isolated AI agent execution history"
+    },
+    "/organizations/{orgId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Organization-isolated generated financial reports"
+    },
+    "/organizations/{orgId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable organization audit trail"
+    },
+    "/organizations/{orgId}/subscriptionPayments/{paymentId}": {
+      "schema": { "$ref": "#/entities/SubscriptionPayment" },
+      "description": "Immutable organization SaaS subscription payment records"
+    },
+    "/demoRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/DemoRequest" },
+      "description": "Public demo request submissions"
+    }
+  }
+}
